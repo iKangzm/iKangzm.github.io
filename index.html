@@ -1,13 +1,490 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Kang · GitHub</title>
-<meta http-equiv="refresh" content="0; url=https://github.com/iKangzm">
-<link rel="canonical" href="https://github.com/iKangzm">
-<script>location.replace("https://github.com/iKangzm");</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Kang — Academic Site Preview for 693720.xyz</title>
+<meta name="description" content="Review preview of Kang's academic-style personal website for 693720.xyz: AI undergraduate, computer vision, embodied AI, course projects, blog and code." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f8f6; --surface:#ffffff; --surface-2:#eef1ee;
+    --ink:#17201b; --muted:#5b6a62; --faint:#84938a;
+    --line:#dde3dd; --line-strong:#c6d0c7;
+    --accent:#0e5a48; --accent-ink:#0a4638; --accent-soft:#e2efe9;
+    --yellow:#f0c400; --yellow-soft:#fdf3c2;
+    --dark-card:#14231d; --dark-card-ink:#eef4ef; --dark-card-muted:#a9bcb1;
+    --radius:14px;
+    --serif:"Newsreader",Georgia,"Times New Roman",serif;
+    --sans:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1512; --surface:#161e1a; --surface-2:#1c2621;
+      --ink:#e9efeb; --muted:#a7b5ab; --faint:#7e8f84;
+      --line:#28332d; --line-strong:#37463d;
+      --accent:#7fd1b9; --accent-ink:#a7e3d1; --accent-soft:#1d2f28;
+      --yellow:#f0c400; --yellow-soft:#332c0d;
+      --dark-card:#0a120e; --dark-card-ink:#eef4ef; --dark-card-muted:#9db3a6;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:16px; line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  a{color:var(--accent-ink); text-decoration-color:color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset:3px}
+  a:hover{text-decoration-color:var(--accent)}
+  ::selection{background:var(--yellow); color:#17201b}
+
+  /* ---------- preview bar ---------- */
+  .preview-bar{
+    position:sticky; top:0; z-index:50;
+    background:var(--ink); color:var(--bg);
+    font-size:13px; line-height:1.45;
+  }
+  @media (prefers-color-scheme: dark){ .preview-bar{background:#e9efeb; color:#101613} }
+  .preview-bar-inner{
+    max-width:1180px; margin:0 auto; padding:9px 20px;
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  }
+  .preview-dot{width:9px;height:9px;border-radius:50%;background:var(--yellow);flex:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--yellow) 30%, transparent)}
+  .preview-bar strong{font-weight:700}
+  .preview-bar .sep{opacity:.45}
+  .preview-bar .domain{font-family:var(--mono); font-size:12.5px}
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:1180px; margin:0 auto; padding:0 20px}
+  .layout{display:grid; grid-template-columns:300px minmax(0,1fr); gap:56px; padding:44px 0 72px}
+  @media (max-width:880px){ .layout{grid-template-columns:1fr; gap:36px; padding-top:28px} }
+
+  /* ---------- left rail ---------- */
+  .rail{position:sticky; top:64px; align-self:start}
+  @media (max-width:880px){ .rail{position:static} }
+  .monogram{
+    width:64px;height:64px;border-radius:16px; display:grid; place-items:center;
+    background:var(--accent); color:#fff; font-family:var(--serif);
+    font-size:34px; font-weight:600; line-height:1; position:relative;
+  }
+  .monogram::after{content:""; position:absolute; right:-5px; bottom:-5px; width:16px;height:16px;border-radius:50%;background:var(--yellow); border:3px solid var(--bg)}
+  .rail h1{font-family:var(--serif); font-weight:600; font-size:44px; line-height:1.05; margin:18px 0 4px; letter-spacing:-.01em}
+  .rail .role{font-size:15.5px; color:var(--muted); margin:0}
+  .rail .role b{color:var(--ink); font-weight:600}
+  .rail .cn{font-size:14px; color:var(--faint); margin-top:6px}
+  .fact-list{margin:24px 0 0; padding:18px 0 0; border-top:1px solid var(--line); display:grid; gap:12px}
+  .fact{display:grid; grid-template-columns:86px 1fr; gap:10px; font-size:13.5px; line-height:1.5}
+  .fact dt{font-family:var(--mono); font-size:11.5px; letter-spacing:.04em; text-transform:uppercase; color:var(--faint); padding-top:2px}
+  .fact dd{margin:0; color:var(--ink)}
+  .fact dd .mono{font-family:var(--mono); font-size:13px}
+  .rail-links{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px}
+  .btn{
+    display:inline-flex; align-items:center; gap:7px; min-height:40px;
+    padding:8px 14px; border-radius:999px; font-size:13.5px; font-weight:600;
+    text-decoration:none; border:1px solid var(--line-strong); color:var(--ink); background:var(--surface);
+    transition:border-color .15s, background .15s;
+  }
+  .btn:hover{border-color:var(--accent); background:var(--accent-soft)}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  @media (prefers-color-scheme: dark){ .btn.primary{color:#0c1712} }
+  .btn.primary:hover{background:var(--accent-ink)}
+  .btn svg{width:15px;height:15px;flex:none}
+
+  nav.toc{margin-top:30px; padding-top:20px; border-top:1px solid var(--line)}
+  nav.toc p{font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); margin:0 0 8px}
+  nav.toc a{
+    display:flex; align-items:baseline; gap:10px; min-height:38px; align-items:center;
+    padding:5px 10px; margin:0 -10px; border-radius:8px;
+    color:var(--muted); text-decoration:none; font-size:14.5px; font-weight:500;
+  }
+  nav.toc a .n{font-family:var(--mono); font-size:11.5px; color:var(--faint)}
+  nav.toc a:hover{color:var(--ink); background:var(--surface-2)}
+  nav.toc a.active{color:var(--accent-ink); background:var(--accent-soft)}
+  nav.toc a.active .n{color:var(--accent)}
+  @media (max-width:880px){
+    nav.toc{display:none}
+  }
+
+  /* ---------- main column ---------- */
+  .lede{font-family:var(--serif); font-size:clamp(24px,3.4vw,32px); line-height:1.38; font-weight:500; margin:2px 0 0; letter-spacing:-.005em}
+  .lede em{font-style:italic; color:var(--accent-ink)}
+  .lede .hl{background:linear-gradient(transparent 62%, var(--yellow-soft) 62%); padding:0 2px}
+  .intro{color:var(--muted); font-size:16px; max-width:62ch; margin:18px 0 0}
+  .intro b{color:var(--ink); font-weight:600}
+
+  section{margin-top:56px; scroll-margin-top:76px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-bottom:2px solid var(--ink); padding-bottom:10px; margin-bottom:6px}
+  .sec-head .no{font-family:var(--mono); font-size:13px; color:var(--accent); font-weight:500}
+  .sec-head h2{font-family:var(--serif); font-size:28px; font-weight:600; margin:0; line-height:1.15}
+  .sec-head .cn-label{margin-left:auto; font-size:13px; color:var(--faint); white-space:nowrap}
+  .sec-note{color:var(--muted); font-size:14.5px; margin:14px 0 0; max-width:64ch}
+
+  /* research rows */
+  .interest{
+    display:grid; grid-template-columns:44px minmax(0,1fr); gap:6px 16px;
+    padding:20px 12px; margin:0 -12px; border-bottom:1px solid var(--line);
+    border-radius:10px; transition:background .15s;
+  }
+  .interest:hover{background:var(--surface)}
+  .interest .idx{font-family:var(--mono); font-size:13px; color:var(--faint); padding-top:5px}
+  .interest h3{font-size:17.5px; font-weight:650; margin:0; line-height:1.35}
+  .interest h3 .tag{
+    display:inline-block; vertical-align:2px; margin-left:8px;
+    font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.03em;
+    color:var(--accent-ink); background:var(--accent-soft);
+    padding:2px 8px; border-radius:999px;
+  }
+  .interest p{grid-column:2; margin:4px 0 0; color:var(--muted); font-size:15px; max-width:62ch}
+  @media (max-width:560px){ .interest{grid-template-columns:30px 1fr; padding:18px 4px; margin:0 -4px} }
+
+  /* project / coursework */
+  .project{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px; margin-top:20px;
+  }
+  .project .kicker{font-family:var(--mono); font-size:11.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--accent); margin:0 0 8px}
+  .project h3{font-family:var(--serif); font-size:23px; font-weight:600; line-height:1.3; margin:0}
+  .project p{color:var(--muted); font-size:15px; margin:10px 0 0; max-width:64ch}
+  .project p b{color:var(--ink); font-weight:600}
+  .paper-line{
+    display:flex; gap:12px; align-items:flex-start; margin-top:16px;
+    background:var(--surface-2); border-radius:10px; padding:14px 16px; font-size:14.5px;
+  }
+  .paper-line .label{font-family:var(--mono); font-size:11px; letter-spacing:.04em; text-transform:uppercase; color:var(--faint); padding-top:3px; flex:none}
+  .paper-line b{font-weight:650}
+  .paper-line span{color:var(--muted)}
+  details.more{margin-top:14px}
+  details.more summary{
+    cursor:pointer; min-height:40px; display:inline-flex; align-items:center; gap:6px;
+    font-size:14px; font-weight:600; color:var(--accent-ink); list-style:none;
+  }
+  details.more summary::-webkit-details-marker{display:none}
+  details.more summary::after{content:"+"; font-family:var(--mono); font-size:16px; line-height:1}
+  details.more[open] summary::after{content:"–"}
+  details.more .body{color:var(--muted); font-size:14.5px; max-width:64ch; padding-bottom:4px}
+  details.more .body p{margin:8px 0 0}
+
+  .course-grid{display:grid; grid-template-columns:1fr 1fr; gap:0 36px; margin-top:8px}
+  @media (max-width:640px){ .course-grid{grid-template-columns:1fr} }
+  .course{
+    display:flex; align-items:baseline; justify-content:space-between; gap:14px;
+    padding:15px 2px; border-bottom:1px solid var(--line);
+  }
+  .course .name{font-weight:600; font-size:15.5px}
+  .course .area{font-family:var(--mono); font-size:11.5px; color:var(--faint); white-space:nowrap}
+
+  .tools{margin-top:26px}
+  .tools h3{font-size:15px; font-weight:650; margin:0 0 10px}
+  .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .chip{
+    font-family:var(--mono); font-size:13px; padding:7px 12px; min-height:36px;
+    display:inline-flex; align-items:center;
+    border:1px solid var(--line-strong); border-radius:999px; background:var(--surface); color:var(--ink);
+  }
+  .chip.accent{border-color:var(--accent); color:var(--accent-ink); background:var(--accent-soft)}
+
+  /* repo */
+  .repo-card{
+    margin-top:20px; border-radius:var(--radius); padding:26px;
+    background:var(--dark-card); color:var(--dark-card-ink);
+  }
+  .repo-top{display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap}
+  .repo-name{font-family:var(--mono); font-size:19px; font-weight:500; margin:0; line-height:1.35; word-break:break-word}
+  .repo-name a{color:#fff; text-decoration-color:rgba(255,255,255,.4)}
+  .repo-name a:hover{text-decoration-color:var(--yellow)}
+  .repo-name .owner{color:var(--dark-card-muted)}
+  .repo-badge{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:.03em;
+    border:1px solid rgba(255,255,255,.28); color:var(--dark-card-ink);
+    padding:4px 10px; border-radius:999px; white-space:nowrap; margin-top:2px;
+  }
+  .repo-desc{color:var(--dark-card-muted); font-size:15.5px; margin:12px 0 0; max-width:58ch}
+  .repo-meta{display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:18px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); font-size:13.5px; color:var(--dark-card-muted)}
+  .repo-meta .item{display:inline-flex; align-items:center; gap:7px}
+  .lang-dot{width:11px;height:11px;border-radius:50%;background:#f1e05a;flex:none}
+  .repo-meta a{color:var(--dark-card-ink)}
+  .repo-actions{margin-top:20px; display:flex; flex-wrap:wrap; gap:10px}
+  .repo-actions .btn{background:transparent; border-color:rgba(255,255,255,.32); color:#fff}
+  .repo-actions .btn:hover{background:rgba(255,255,255,.1); border-color:var(--yellow)}
+  .repo-actions .btn.solid{background:var(--yellow); border-color:var(--yellow); color:#17201b}
+  .repo-actions .btn.solid:hover{background:#ffd21f}
+
+  /* blog */
+  .blog-empty{
+    margin-top:20px; border:1.5px dashed var(--line-strong); border-radius:var(--radius);
+    padding:30px 26px; background:var(--surface);
+  }
+  .blog-empty h3{font-family:var(--serif); font-size:22px; font-weight:600; margin:0}
+  .blog-empty p{color:var(--muted); font-size:15px; margin:8px 0 0; max-width:60ch}
+  .blog-cats{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+  .blog-cats .chip{background:transparent; color:var(--muted)}
+  .blog-cats .chip::before{content:"#"; color:var(--faint); margin-right:2px}
+
+  /* review checklist */
+  .review{
+    margin-top:56px; background:var(--yellow-soft); border:1px solid color-mix(in srgb, var(--yellow) 55%, transparent);
+    border-radius:var(--radius); padding:24px 26px;
+  }
+  .review h2{font-family:var(--serif); font-size:22px; font-weight:600; margin:0}
+  .review p{font-size:14.5px; color:var(--muted); margin:8px 0 0; max-width:64ch}
+  .review ul{margin:14px 0 0; padding:0; list-style:none; display:grid; gap:9px; font-size:14.5px}
+  .review li{display:flex; gap:10px; align-items:flex-start}
+  .review li::before{
+    content:""; width:15px; height:15px; flex:none; margin-top:4px;
+    border:1.5px solid var(--line-strong); border-radius:4px; background:var(--surface);
+  }
+
+  footer{
+    border-top:1px solid var(--line); padding:26px 0 8px; margin-top:8px;
+    display:flex; flex-wrap:wrap; gap:8px 24px; justify-content:space-between;
+    font-size:13px; color:var(--faint);
+  }
+  footer .mono{font-family:var(--mono); font-size:12.5px}
+  footer a{color:var(--muted)}
+</style>
 </head>
 <body>
-<p>Redirecting to <a href="https://github.com/iKangzm">github.com/iKangzm</a>…</p>
+
+<div class="preview-bar" role="note">
+  <div class="preview-bar-inner">
+    <span class="preview-dot" aria-hidden="true"></span>
+    <span><strong>Review preview</strong> <span class="sep">·</span> first working version, not yet published</span>
+    <span class="sep" aria-hidden="true">·</span>
+    <span class="domain">693720.xyz</span>
+    <span class="sep" aria-hidden="true">·</span>
+    <span>Nothing here is live on the domain yet.</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="layout">
+
+    <!-- ===== left rail ===== -->
+    <aside class="rail">
+      <div class="monogram" aria-hidden="true">K</div>
+      <h1>Kang</h1>
+      <p class="role"><b>AI undergraduate</b><br>aiming for AI engineering</p>
+      <p class="cn">人工智能本科在读 · 目标 AI 工程方向</p>
+
+      <dl class="fact-list">
+        <div class="fact"><dt>Focus</dt><dd>Computer vision, embodied AI</dd></div>
+        <div class="fact"><dt>Exploring</dt><dd>Robotics, reinforcement learning, RAG, model deployment</dd></div>
+        <div class="fact"><dt>GitHub</dt><dd><a class="mono" href="https://github.com/tmskang" target="_blank" rel="noopener">tmskang</a></dd></div>
+        <div class="fact"><dt>Domain</dt><dd><span class="mono">693720.xyz</span><br><span style="color:var(--faint)">preview only — not published</span></dd></div>
+      </dl>
+
+      <div class="rail-links">
+        <a class="btn primary" href="https://github.com/tmskang" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="#code">Repositories</a>
+        <a class="btn" href="#blog">Blog</a>
+      </div>
+
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <a href="#research" data-spy="research"><span class="n">01</span> Research interests</a>
+        <a href="#projects" data-spy="projects"><span class="n">02</span> Course projects</a>
+        <a href="#code" data-spy="code"><span class="n">03</span> Code repositories</a>
+        <a href="#blog" data-spy="blog"><span class="n">04</span> Blog</a>
+      </nav>
+    </aside>
+
+    <!-- ===== main ===== -->
+    <main>
+      <p class="lede">I study how machines <em>see</em>, <span class="hl">decide</span>, and act — and how to turn those ideas into working systems.</p>
+      <p class="intro">
+        I'm <b>Kang</b>, an AI undergraduate working toward <b>AI engineering</b>. My main thread is
+        <b>computer vision</b>, with a growing focus on <b>robotics and embodied AI</b> — where perception
+        has to connect to planning and action. Around that core I'm exploring reinforcement learning,
+        retrieval-augmented generation (RAG), and model deployment: the pieces that take a model from a
+        notebook to something people can actually use.
+      </p>
+      <p class="intro">
+        This page collects my research interests, course projects, writing, and code in one place.
+        It's a first version, built for review before anything goes live.
+      </p>
+
+      <!-- 01 research -->
+      <section id="research">
+        <div class="sec-head"><span class="no">01</span><h2>Research interests</h2><span class="cn-label">研究兴趣</span></div>
+
+        <article class="interest">
+          <span class="idx">1.1</span>
+          <h3>Computer vision <span class="tag">core focus</span></h3>
+          <p>How models perceive and interpret images and video — detection, recognition, and the engineering around them. This is where most of my hands-on work sits, with OpenCV and YOLO in the toolbox.</p>
+        </article>
+
+        <article class="interest">
+          <span class="idx">1.2</span>
+          <h3>Robotics &amp; embodied AI <span class="tag">growing focus</span></h3>
+          <p>Agents that don't just answer, but act in a physical or simulated world: perceiving a scene, planning a sequence of steps, and carrying them out. My current coursework on learning-based navigation and manipulation lives here.</p>
+        </article>
+
+        <article class="interest">
+          <span class="idx">1.3</span>
+          <h3>Reinforcement learning</h3>
+          <p>Learning behavior from interaction and feedback rather than labeled examples — a natural companion to embodied AI, where an agent has to improve by trying things.</p>
+        </article>
+
+        <article class="interest">
+          <span class="idx">1.4</span>
+          <h3>Retrieval-augmented generation (RAG)</h3>
+          <p>Grounding language models in retrieved knowledge so their answers stay accurate and traceable, instead of relying only on what was memorized in training.</p>
+        </article>
+
+        <article class="interest">
+          <span class="idx">1.5</span>
+          <h3>Model deployment</h3>
+          <p>The last mile of AI engineering: inference, performance, and shipping models as reliable services — not just training them.</p>
+        </article>
+      </section>
+
+      <!-- 02 projects -->
+      <section id="projects">
+        <div class="sec-head"><span class="no">02</span><h2>Course projects &amp; coursework</h2><span class="cn-label">课程项目</span></div>
+        <p class="sec-note">Work from my degree so far. Listed as coursework and study — no publications claimed.</p>
+
+        <article class="project">
+          <p class="kicker">Embodied AI · Course assignment</p>
+          <h3>Learning-based navigation and manipulation</h3>
+          <p>
+            A course assignment on how embodied agents learn to <b>navigate</b> through an environment and
+            <b>manipulate</b> objects in it — connecting perception, language, and action into one system
+            rather than treating them as separate problems.
+          </p>
+          <div class="paper-line">
+            <span class="label">Main<br>paper</span>
+            <div><b>SayCan</b> <span>— the central reference for this assignment, on grounding language-model planning in what a robot can actually do.</span></div>
+          </div>
+          <details class="more">
+            <summary>Why this topic</summary>
+            <div class="body">
+              <p>Navigation and manipulation are where computer vision stops being only about labeling pixels: the agent has to use what it sees to decide where to go and what to grasp, in what order. That perception-to-action loop is exactly the direction I want to keep following.</p>
+              <p>Related reading for the assignment covers embodied reasoning more broadly, alongside SayCan as the main paper.</p>
+            </div>
+          </details>
+        </article>
+
+        <div class="course-grid" aria-label="Coursework">
+          <div class="course"><span class="name">Machine learning</span><span class="area">foundations</span></div>
+          <div class="course"><span class="name">Attention &amp; Transformers</span><span class="area">deep learning</span></div>
+          <div class="course"><span class="name">Optimization</span><span class="area">mathematics</span></div>
+          <div class="course"><span class="name">Discrete mathematics</span><span class="area">mathematics</span></div>
+          <div class="course"><span class="name">Mathematical modeling</span><span class="area">applied math</span></div>
+          <div class="course"><span class="name">Embodied AI</span><span class="area">robotics</span></div>
+        </div>
+
+        <div class="tools">
+          <h3>Tools I work with</h3>
+          <div class="chips">
+            <span class="chip accent">Python</span>
+            <span class="chip accent">PyTorch</span>
+            <span class="chip">C++</span>
+            <span class="chip">CUDA</span>
+            <span class="chip">OpenCV</span>
+            <span class="chip">YOLO</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 code -->
+      <section id="code">
+        <div class="sec-head"><span class="no">03</span><h2>Code repositories</h2><span class="cn-label">代码仓库</span></div>
+        <p class="sec-note">
+          From my GitHub account <a href="https://github.com/tmskang" target="_blank" rel="noopener">tmskang</a>,
+          which currently has <b>1 public repository</b>. More will appear here as projects are made public.
+        </p>
+
+        <article class="repo-card">
+          <div class="repo-top">
+            <h3 class="repo-name"><span class="owner">tmskang /</span> <a href="https://github.com/tmskang/globe" target="_blank" rel="noopener">globe</a></h3>
+            <span class="repo-badge">public repository</span>
+          </div>
+          <p class="repo-desc">Gesture-controlled globe built with p5.js and MediaPipe Hands.</p>
+          <div class="repo-meta">
+            <span class="item"><span class="lang-dot" aria-hidden="true"></span> JavaScript</span>
+            <span class="item">Forked from <a href="https://github.com/Wencle-Sun/globe" target="_blank" rel="noopener">Wencle-Sun/globe</a></span>
+            <span class="item">p5.js · MediaPipe Hands</span>
+          </div>
+          <div class="repo-actions">
+            <a class="btn solid" href="https://github.com/tmskang/globe" target="_blank" rel="noopener">View repository ↗</a>
+            <a class="btn" href="https://github.com/tmskang" target="_blank" rel="noopener">All of tmskang on GitHub ↗</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- 04 blog -->
+      <section id="blog">
+        <div class="sec-head"><span class="no">04</span><h2>Blog</h2><span class="cn-label">博客</span></div>
+
+        <div class="blog-empty">
+          <h3>No posts yet — this space is ready for them.</h3>
+          <p>
+            Writing will land here as I work through coursework and projects: notes on computer vision
+            practice, embodied-AI paper reading, and the engineering side of getting models running.
+            First posts are still being drafted, so there's nothing to read just yet.
+          </p>
+          <div class="blog-cats" aria-label="Planned categories">
+            <span class="chip">computer-vision</span>
+            <span class="chip">embodied-ai</span>
+            <span class="chip">paper-notes</span>
+            <span class="chip">engineering</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- review notes -->
+      <aside class="review" aria-label="Preview review notes">
+        <h2>For review — before publishing</h2>
+        <p>This is a first working version of the site for <b>693720.xyz</b>. It is a preview only: the domain and its settings have not been changed, and nothing here is public yet. Worth checking before it goes live:</p>
+        <ul>
+          <li>Is “Kang” the name to show, or should the full name appear on the academic page?</li>
+          <li>Should the page stay English-first, or become Chinese-first / fully bilingual?</li>
+          <li>Which course projects deserve their own write-ups, beyond the embodied-AI assignment?</li>
+          <li>What contact route should be listed — GitHub only, or a domain email as well?</li>
+        </ul>
+      </aside>
+
+      <footer>
+        <span>Kang · AI undergraduate · aiming for AI engineering</span>
+        <span class="mono">693720.xyz — review preview, not published</span>
+        <span><a href="https://github.com/tmskang" target="_blank" rel="noopener">github.com/tmskang</a></span>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<script>
+  // Highlight the current section in the left-rail contents list.
+  (function () {
+    var links = document.querySelectorAll('nav.toc a[data-spy]');
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var byId = {};
+    links.forEach(function (a) { byId[a.getAttribute('data-spy')] = a; });
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          links.forEach(function (a) { a.classList.remove('active'); });
+          var link = byId[entry.target.id];
+          if (link) link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -65% 0px' });
+    Object.keys(byId).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+  })();
+</script>
 </body>
 </html>
