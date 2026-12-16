@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://693720.xyz/sitemap.xml
